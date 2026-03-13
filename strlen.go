@@ -1,6 +1,6 @@
 package piscine
 
-func StrLens(s string) int {
+func StrLen(s string) int {
 	count := 0
 	for range s {
 		count++
