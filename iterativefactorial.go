@@ -9,5 +9,4 @@ func IterativeFactorial(nb int) int {
 		results = results * i
 	}
 	return results
-
 }
