@@ -5,7 +5,8 @@ func IterativePower(nb int, power int) int {
 		return 0
 	}
 	results := 1
-	for i := 1; i <= power; i ++ {
+	for i := 1; i <= power; i++ {
 		results = results * nb
 	}
+	return results
 }
