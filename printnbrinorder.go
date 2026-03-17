@@ -4,21 +4,22 @@ func PrintDigits(n int) {
 	if n < 0 {
 		return
 	}
-
+	
 	if n == 0 {
-		print("0\n")
+		PrintRune('0')
+		PrintRune('\n')
 		return
 	}
+	
+	PrintDigitsRecursive(n)
+	PrintRune('\n')
+}
 
-	var digits []rune
-	for n > 0 {
-		digit := n % 10
-		digits = append([]rune{rune('0' + digit)}, digits...)
-		n = n / 10
+func PrintDigitsRecursive(n int) {
+	if n == 0 {
+		return
 	}
-
-	for _, d := range digits {
-		print(string(d))
-	}
-	print("\n")
+	
+	PrintDigitsRecursive(n / 10)
+	PrintRune(rune('0' + (n % 10)))
 }
