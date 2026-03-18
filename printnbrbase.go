@@ -18,10 +18,10 @@ func PrintNbrBase(nbr int, base string) {
 
 	if nbr < 0 {
 		z01.PrintRune('-')
+		// Handle the minimum int value
 		if nbr == -9223372036854775808 {
-			nbr = nbr / baseLen
-			PrintNbrBase(-nbr, base)
-			z01.PrintRune(baseRunes[-(nbr % baseLen)])
+			// Use a different approach for min int
+			PrintNbrBaseRecursiveMin(nbr, baseLen, baseRunes)
 			return
 		}
 		nbr = -nbr
@@ -35,6 +35,13 @@ func PrintNbrBaseRecursive(nbr int, baseLen int, baseRunes []rune) {
 		PrintNbrBaseRecursive(nbr/baseLen, baseLen, baseRunes)
 	}
 	z01.PrintRune(baseRunes[nbr%baseLen])
+}
+
+func PrintNbrBaseRecursiveMin(nbr int, baseLen int, baseRunes []rune) {
+	if nbr <= -baseLen {
+		PrintNbrBaseRecursiveMin(nbr/baseLen, baseLen, baseRunes)
+	}
+	z01.PrintRune(baseRunes[-(nbr % baseLen)])
 }
 
 func isValidBase(base string) bool {
