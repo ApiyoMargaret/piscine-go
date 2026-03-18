@@ -39,7 +39,7 @@ func PrintNbrBaseRecursiveMin(nbr int, baseLen int, baseRunes []rune) {
 	if nbr <= -baseLen {
 		PrintNbrBaseRecursiveMin(nbr/baseLen, baseLen, baseRunes)
 	}
-	z01.PrintRune(baseRunes[-(nbr % baseLen)])
+	z01.PrintRune(baseRunes[-(nbr%baseLen)])
 }
 
 func isValidBase(base string) bool {
