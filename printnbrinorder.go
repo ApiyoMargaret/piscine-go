@@ -1,22 +1,31 @@
 package piscine
 
-func PrintDigits(n int) {
+import "github.com/01-edu/z01"
+
+func PrintNbrInOrder(n int) {
 	if n < 0 {
 		return
 	}
 	if n == 0 {
-		PrintRune('0')
-		PrintRune('\n')
+		z01.PrintRune('0')
 		return
 	}
-	PrintDigitsRecursive(n)
-	PrintRune('\n')
-}
 
-func PrintDigitsRecursive(n int) {
-	if n == 0 {
-		return
+	var digits []int
+	for n > 0 {
+		digits = append(digits, n%10)
+		n = n / 10
 	}
-	PrintDigitsRecursive(n / 10)
-	PrintRune(rune('0' + (n % 10)))
+
+	for i := 0; i < len(digits)-1; i++ {
+		for j := i + 1; j < len(digits); j++ {
+			if digits[i] > digits[j] {
+				digits[i], digits[j] = digits[j], digits[i]
+			}
+		}
+	}
+
+	for _, digit := range digits {
+		z01.PrintRune(rune('0' + digit))
+	}
 }
