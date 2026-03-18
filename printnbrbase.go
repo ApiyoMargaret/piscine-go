@@ -18,9 +18,7 @@ func PrintNbrBase(nbr int, base string) {
 
 	if nbr < 0 {
 		z01.PrintRune('-')
-		// Handle the minimum int value
 		if nbr == -9223372036854775808 {
-			// Use a different approach for min int
 			PrintNbrBaseRecursiveMin(nbr, baseLen, baseRunes)
 			return
 		}
