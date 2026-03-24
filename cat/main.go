@@ -18,7 +18,7 @@ func main() {
 
 		file, err := os.Open(filename)
 		if err != nil {
-			os.Stderr.WriteString("ERROR: open " + filename + ": " + err.Error() + "\n")
+			os.Stderr.WriteString("ERROR: " + err.Error() + "\n")
 			exitStatus = 1
 			continue
 		}
