@@ -21,14 +21,22 @@ func main() {
 	for _, ch := range "x = " {
 		z01.PrintRune(ch)
 	}
-	for _, ch := range "42" {
-		z01.PrintRune(ch)
+
+	x := points.x
+	if x/10 != 0 {
+		z01.PrintRune(rune('0' + x/10))
 	}
+	z01.PrintRune(rune('0' + x%10))
+
 	for _, ch := range ", y = " {
 		z01.PrintRune(ch)
 	}
-	for _, ch := range "21" {
-		z01.PrintRune(ch)
+
+	y := points.y
+	if y/10 != 0 {
+		z01.PrintRune(rune('0' + y/10))
 	}
+	z01.PrintRune(rune('0' + y%10))
+
 	z01.PrintRune('\n')
 }
