@@ -19,18 +19,18 @@ func main() {
 	multipleFiles := len(files) > 1
 
 	for i, filename := range files {
-		if multipleFiles {
-			if i > 0 {
-				fmt.Println()
-			}
-			fmt.Printf("==> %s <==\n", filename)
-		}
-
 		file, err := os.Open(filename)
 		if err != nil {
 			fmt.Println(err)
 			exitStatus = 1
 			continue
+		}
+
+		if multipleFiles {
+			if i > 0 {
+				fmt.Println()
+			}
+			fmt.Printf("==> %s <==\n", filename)
 		}
 
 		stat, _ := file.Stat()
