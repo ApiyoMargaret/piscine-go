@@ -4,19 +4,16 @@ func ShoppingSummaryCounter(str string) map[string]int {
 	result := make(map[string]int)
 
 	word := ""
-	for _, char := range str {
+	for i, char := range str {
 		if char == ' ' {
-			if word != "" {
-				result[word]++
-				word = ""
-			}
+			result[word]++
+			word = ""
 		} else {
 			word += string(char)
 		}
-	}
-
-	if word != "" {
-		result[word]++
+		if i == len(str)-1 {
+			result[word]++
+		}
 	}
 
 	return result
