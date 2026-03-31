@@ -11,9 +11,6 @@ type List struct {
 }
 
 func ListSize(l *List) int {
-
-}
-func ListSize(l *List) int {
 	count := 0
 	current := l.Head
 
