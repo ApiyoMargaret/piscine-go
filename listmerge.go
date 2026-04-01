@@ -5,14 +5,16 @@ func ListMerge(l1 *List, l2 *List) {
 		return
 	}
 
+	// If l1 is empty
 	if l1.Head == nil {
 		l1.Head = l2.Head
 		l1.Tail = l2.Tail
-	} else {
-		l1.Tail.Next = l2.Head
-		l1.Tail = l2.Tail
+		return
 	}
 
-	l2.Head = nil
-	l2.Tail = nil
+	// Connect l1 tail to l2 head
+	l1.Tail.Next = l2.Head
+
+	// Update tail
+	l1.Tail = l2.Tail
 }
